@@ -1,0 +1,249 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,geometry,hyperref}
+\geometry{margin=1.12in}
+\hypersetup{hidelinks,pdftitle={Uniform Diophantine tuples on a line and prime decimal shifts}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}[1]{\left\|#1\right\|_{\R/\Z}}
+\title{Uniform Diophantine tuples on a line\protect\\and prime decimal shifts}
+\author{Working manuscript}\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $s>d$ and let $\alpha$ be a dually badly approximable vector in $\R^d$.
+For any distinct integers $t_1,\ldots,t_s$, the tuple $(t_i\alpha)_{i=1}^s$
+has uniform Diophantine type $cT^{-d(s+1)/(s-d)}$ in the sense of
+Adiceam, Solomon and Weiss. The parameters can be given explicitly in every dimension.
+For the corresponding one-dimensional quadratic examples, we construct matching
+simultaneous approximants up to an arbitrarily small power.
+An estimate uniform in the nodes, combined with Maynard's prime clusters,
+shows that a positive proportion of the primes $q$ in a prescribed decimal
+scale interval satisfy $\dist{a(10^q-1)\sqrt2}>C/N$ simultaneously for
+all $1\le a\le N^{1-\varepsilon}$.
+\end{abstract}
+
+\section{An explicit family at the critical power}
+Write $|\cdot|_\infty$ for the maximum norm and $\dist{\cdot}$ for distance
+to the nearest integer. A tuple $\Theta=(\theta_1,\ldots,\theta_s)$ in
+$(\R^d)^s$ has uniform Diophantine type $\Phi$ if, for every $T\ge1$
+and every $\xi\in\R^d$, some $i$ satisfies
+\[
+  \dist{u\cdot(\xi-\theta_i)}\ge\Phi(T)
+    \qquad(0<|u|_\infty\le T,\ u\in\Z^d).
+\]
+Adiceam, Solomon and Weiss introduced this definition, asked for explicit
+examples, and proved a metric sufficient condition \cite[\S\S5,8]{asw}.
+For a pure power their convergence criterion holds at exponents strictly
+above $d(s+1)/(s-d)$. They also give the explicit case $d=1$, $s=2$
+when the difference of the two coordinates is badly approximable.
+\begin{theorem}\label{thm:tuple}
+Let $s>d\ge1$ and let $t_1,\ldots,t_s$ be distinct integers. Suppose
+$\dist{v\cdot\alpha}\ge c_0|v|_\infty^{-d}$ for every
+$0\ne v\in\Z^d$. Then $(t_i\alpha)_{i=1}^s$ has uniform Diophantine type
+$cT^{-d(s+1)/(s-d)}$, where $c>0$ depends only on $d,s,c_0$ and the nodes.
+\end{theorem}
+One can take $t_i=i-1$ and $\alpha=(\lambda,\ldots,\lambda^d)$
+with $\lambda=2^{1/(d+1)}$. Indeed $\lambda$ has degree $d+1$ by
+Eisenstein's criterion. Subtract a nearest integer from $v\cdot\alpha$.
+The resulting nonzero algebraic integer has $d$ other conjugates, each
+of size $O_d(|v|_\infty)$. Its integral norm gives the required bound.
+
+\begin{proof}[Proof of Theorem~\ref{thm:tuple}]
+For each $i$ choose $u_i$ attaining the minimum in the definition and let
+$p_i$ be a nearest integer to $u_i\cdot(\xi-t_i\alpha)$. Denote the signed
+error by $e_i=p_i-u_i\cdot(\xi-t_i\alpha)$ and put $E=\max_i|e_i|$.
+Set $U=\lceil(4sT)^{d/(s-d)}\rceil$. The map $v\mapsto\sum_i v_i u_i$
+takes $(U+1)^s$ integer vectors in $[0,U]^s$ into at most $(2sTU+1)^d$
+integer vectors. Consequently its kernel contains a nonzero
+$n\in\Z^s$ with $|n|_\infty\le U$.
+
+Put $M_j=\sum_i n_i t_i^j u_i$. We have $M_0=0$. If all the moments
+of orders $0,\ldots,s-1$ vanished, the Vandermonde matrix on the $t_i$,
+applied separately to each coordinate, would give $n_i u_i=0$ for every $i$.
+This contradicts $n\ne0$, since each $u_i$ is nonzero. Take the first
+$j$ for which $M_j\ne0$. Weighting the errors by $n_i t_i^{j-1}$ removes
+the arbitrary translation.
+\[
+  \sum_i n_i t_i^{j-1}e_i = \sum_i n_i t_i^{j-1}p_i+\alpha\cdot M_j.
+\]
+For $D=\max(1,\max_i|t_i|)$ the left side has absolute value at most
+$sUD^{s-2}E$, and $|M_j|_\infty\le sUTD^{s-1}$. The hypothesis on
+$\alpha$ now yields $E\gg T^{-d}U^{-(d+1)}
+\gg T^{-d(s+1)/(s-d)}$.
+\end{proof}
+
+The same conclusion holds for distinct rational nodes, by clearing their
+common denominator in $\alpha$. In particular the nondegenerate monomial curve
+\[
+ x\longmapsto (x^{(i-1)(d+1)+j})_{1\le i\le s,\,1\le j\le d},\qquad x>0,
+\]
+contains a dense set of parameters attaining the endpoint in
+Theorem~\ref{thm:tuple}. Its derivative determinant of orders $1$ through
+$sd$ is a nonzero constant times a power of $x$, by the Vandermonde formula
+for its distinct positive exponents. Choose any positive rational $a=A/B$
+in lowest terms with $v_2(a)=1$. Such numbers are dense, and
+$x=a^{1/(d+1)}$ has degree $d+1$ by Eisenstein. The rows are the distinct
+rational multiples $a^{i-1}(x,\ldots,x^d)$. Multiplying the linear form in
+the norm argument above by $B^d$ clears its fixed algebraic denominators,
+because $Bx$ is an algebraic integer. The constant can depend on $x$.
+
+A geometric consequence concerns the explicit finite union of shear lattices
+in \cite[\S5]{asw}. Its visibility function $V(\delta)$ is a length
+sufficient for every segment of that length to meet the $\delta$-neighbourhood
+of the union. Write $\tau=d(s+1)/(s-d)$. In fact $V(\delta)\ll\delta^{-\tau}$
+for this family. To see this, permute coordinates so that a segment is a graph
+of bounded slope $\xi\in\R^d$ over its first coordinate. Use the tuple
+condition at $T=(d+1)/\delta$ and put $w=\xi-\theta_i$ for the supplied $i$.
+The lattice 
+\[
+ \Lambda=\{((m+nw)/\delta,n/L):m\in\Z^d,n\in\Z\}
+\]
+has dual $\{(\delta u,L(v-u\cdot w)):u\in\Z^d,v\in\Z\}$.
+For $L\ge(d+1)\max(1,1/\Phi(T))$, each nonzero dual vector has Euclidean
+length at least $d+1$. This follows by considering $u=0$, $0<|u|_\infty\le T$
+and $|u|_\infty>T$. The Euclidean covering-radius transference bound
+\cite{ban} gives covering radius at most $1/2$ for $\Lambda$. Applied at
+a scaled target $(z/\delta,a/L)$ it gives $|n-a|\le L/2$ and
+$|m+nw-z|_2\le\delta/2$. Use $a$ at the midpoint of the projected segment
+and $z$ to cancel its intercept. The shear lattice
+$\{(n,k+n\theta_i): n\in\Z,k\in\Z^d\}$ thus meets the required
+neighbourhood as soon as the projected length is $L$. Including the cyclic
+coordinate permutations covers every segment direction. Taking $s$ large
+gives an explicit finite union with $V(\delta)\ll_{d,\eta}\delta^{-d-\eta}$
+for any prescribed $\eta>0$. This argument makes no assertion of uniform
+discreteness of the union. Related metric results for unions of grids are
+given by Shirandami \cite{shir}.
+
+\section{A one-dimensional estimate uniform in the nodes}
+\begin{lemma}\label{lem:scalar}
+Let $m\ge2$ and let the distinct integers $t_i$ satisfy $|t_i|\le D$, $D\ge1$.
+If $x\in\R$, $p_i\in\Z$ and integers $1\le a_i\le S$ satisfy
+$|p_i-a_i(t_i x-\sqrt2)|\le E$ for every $i$, then
+\[
+  1\le K_m E D^{2m-2}S^{(m+1)/(m-1)},\qquad
+   K_m=16m^2(4m)^{2/(m-1)}.
+\]
+\end{lemma}
+\begin{proof}
+Take $U=\lceil(4mD^{m-1}S)^{1/(m-1)}\rceil$.
+The same box argument, for the integer coefficients $a_i t_i^{m-1}$,
+produces $n\ne0$ with $|n|_\infty\le U$ and $M_{m-1}=0$, where now
+$M_j=\sum_i n_i a_i t_i^j$. Take the largest $j<m-1$ with $M_j\ne0$,
+which exists by Vandermonde invertibility. Put $P_j=\sum_i n_i p_i t_i^j$.
+The $x$ term vanishes since $M_{j+1}=0$. Hence
+\[
+ |P_j+\sqrt2 M_j|\le mUD^{m-2}E,\qquad |M_j|\le mSUD^{m-2}.
+\]
+For integers $M\ne0$ and $P$, the inequality
+$|P+\sqrt2M|\ge 1/(4|M|)$ follows from $P^2-2M^2\ne0$ whenever
+$|P+\sqrt2M|<1$, and is immediate otherwise. Substitution gives the result.
+\end{proof}
+
+\begin{theorem}\label{thm:sharp}
+Fix $m\ge2$ distinct positive integral nodes $t_i$. For every $\gamma>0$
+there are infinitely many powers of ten $N$ and rational $x=x_N\in[0,1)$
+for which all the inequalities in Lemma~\ref{lem:scalar} hold with $E=1/N$
+and $S\le N^{(m-1)/(m+1)+\gamma}$.
+\end{theorem}
+\begin{proof}
+Write $\eta^n=A_n+B_n\sqrt2$ with $\eta=3+2\sqrt2$.
+Fix a small $\theta>0$ and a squarefree $K$ with $\varphi(K)/K<\theta/4$,
+using a product of sufficiently many primes. Set $\lambda=\eta^h$ and
+$B=B_{Kh}$. Factor $B=\prod_{a\mid K}F_a$ by taking $F_1=B_h$ and
+$F_a=\lambda^{-\varphi(a)}\Phi_a(\lambda^2)$ for $a>1$, where $\Phi_a$
+is cyclotomic. The latter factors are positive algebraic integers invariant
+under conjugation, and hence are rational integers. The asserted product
+follows by factoring $\lambda^{2K}-1$. For fixed $K$, each $\log F_a$
+is $h\varphi(a)\log\eta+O_K(1)$, while $\log B=Kh\log\eta+O(1)$.
+
+A prime outside $2K$ divides at most one factor. In a residue field above
+that prime, the cyclotomic factors of $X^K-1$ have disjoint roots by
+separability, and $F_1\equiv0$ implies $\lambda^2\equiv1$.
+Let $\mathcal B$ be the primes dividing $2K\prod_i t_i$ and take
+$M=\prod_{p\in\mathcal B}p^{1+v_p(B_K)}$.
+Choose $h\equiv1$ modulo the order of $\eta$ in
+$(\Z[\sqrt2]/M)^{\times}$. The $\mathcal B$-part of $B$ then equals
+that of $B_K$. Removing these primes from the $F_a$ thus costs only a fixed
+factor and leaves pairwise coprime integers.
+
+Put the cleaned factors into $m$ baskets by adding each to the basket of
+least logarithmic weight. The final weights differ by at most the largest
+item. Since $\varphi(a)\le\varphi(K)$ for $a\mid K$, the basket products
+$L_i$ satisfy $L_i\ge B^{1/m-\theta}$ for all large $h$. They are pairwise
+coprime and coprime to the nodes. Choose $0\le X<B$ with
+$t_iX\equiv A_{Kh}\pmod{L_i}$ for every $i$, and take
+\[
+  x=X/B,\quad a_i=B/L_i,\quad p_i=(t_iX-A_{Kh})/L_i .
+\]
+Then $a_i\le B^{1-1/m+\theta}$ and the errors are
+$a_i|A_{Kh}/B-\sqrt2|<B^{-1-1/m+\theta}$.
+Round $B^{1+1/m-\theta}$ down to a power of ten and then choose $\theta$
+small enough for the desired $\gamma$.
+\end{proof}
+
+\section{Prime decimal shifts and the remaining counting problem}
+\begin{theorem}
+Write $N=10^k$, $H=\lfloor\sqrt N\rfloor$, $r=\lfloor N^{1/10}\rfloor$
+and $Y=H/r$. For fixed $C>0$ and $0<\varepsilon<1$, at least
+$\gg_{C,\varepsilon}Y/\log Y$ primes $q\in(Y/2,Y]$ satisfy
+\[
+    \dist{a(10^q-1)\sqrt2}>C/N\qquad(1\le a\le N^{1-\varepsilon})
+\]
+at every sufficiently large $k$. There are also $Y^{1-o(1)}$ such primes
+if the upper bound on $a$ is $N\exp(-K\log N/\log\log N)$ for a
+sufficiently large absolute $K$.
+\end{theorem}
+\begin{proof}
+For primes $q_1<\cdots<q_m$ of span $b$, use Lemma~\ref{lem:scalar}
+with $x=\{10^{q_1}\sqrt2\}$ and $t_i=10^{q_i-q_1}$. The phases
+$t_i x-\sqrt2$ and $(10^{q_i}-1)\sqrt2$ agree modulo one. The cluster
+contains a good prime whenever
+\[
+   K_m C\,10^{(2m-2)b}S^{(m+1)/(m-1)}<N.
+\]
+Choose fixed $m$ with $(1-\varepsilon)(m+1)/(m-1)<1$. The last display
+holds at $S=N^{1-\varepsilon}$ and $b\le\lambda\log Y$ for a sufficiently
+small fixed $\lambda>0$. Maynard's local count \cite[(6.26)]{may},
+with modulus 2 and $Z=Y/4$, gives $\gg_{m,\lambda}Z$ integers
+$Z\le n\le2Z$ whose intervals $[2n,2n+\lambda\log Z]$ contain at least
+$m$ primes. Discarding $O(\log Y)$ boundary starts and accounting for
+$O(\log Y)$ intervals per good prime gives the claim.
+
+For the second assertion choose $y=\lfloor(\log(Y/2))^{1/6}\rfloor$.
+Maynard's Theorem 3.2 supplies $\gg Y\exp(-\sqrt{\log Y})$ intervals with
+integer starts in $[Y/2,Y]$ and at least $c\log y$ primes in length $y$.
+Discard $O(y)$ boundary starts and choose $m\asymp\log\log N$ of the primes
+in each remaining interval. In the logarithm of the displayed inequality
+the span costs $O(my)$ and the excess denominator exponent costs
+$2\log N/(m-1)$. Both are absorbed by $K\log N/\log\log N$ for an absolute
+$K$. Each good prime occurs in at most $y+1$ intervals.
+\end{proof}
+
+For such a prime let $f=10^q-1$. Two quadratic integers $A_i+B_i\sqrt2$
+with $B_i\in f\Z$ and $|A_i-B_i\sqrt2|\le C/(2N)$ have equal second
+coordinates or their second coordinates differ by more than $fS$.
+This follows by subtraction. In applications the prescribed coordinates
+are $Q=10^i(10^{qt}-1)$ for $1\le t<r$. If $Q$ also passes the
+near-integer test, the spacing isolates it among candidates in a much
+wider interval. The quotients $Q/f$ can nevertheless grow exponentially
+in the observation time. The number of different $Q$ at which
+the nearest integer $p$ gives a prime $|p^2-2Q^2|$ remains open at the
+target group average $O(N^{1-\delta})$.
+
+\begin{thebibliography}{9}
+\bibitem{asw} F. Adiceam, Y. Solomon and B. Weiss,
+\emph{Cut-and-project quasicrystals, lattices, and dense forests},
+J. London Math. Soc. 105 (2022), 1167--1199.
+\href{https://doi.org/10.1112/jlms.12534}{doi:10.1112/jlms.12534}.
+\bibitem{ban} W. Banaszczyk, \emph{New bounds in some transference theorems
+in the geometry of numbers}, Math. Ann. 296 (1993), 625--635.
+\href{https://doi.org/10.1007/BF01445125}{doi:10.1007/BF01445125}.
+\bibitem{may} J. Maynard, \emph{Dense clusters of primes in subsets},
+Compos. Math. 152 (2016), 1517--1554.
+\href{https://arxiv.org/abs/1405.2593}{arXiv:1405.2593}.
+\bibitem{shir} V. Shirandami, \emph{Dense forests constructed from grids},
+Math. Z. (2023). \href{https://doi.org/10.1007/s00209-023-03331-5}{doi:10.1007/s00209-023-03331-5}.
+\end{thebibliography}
+\end{document}

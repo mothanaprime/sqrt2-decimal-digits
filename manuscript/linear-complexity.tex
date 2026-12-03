@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{hidelinks,pdftitle={Linear complexity of moving digit blocks},pdfauthor={mothanaprime}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\title{Linear complexity of moving digit blocks\\of algebraic irrationals}
+\author{mothanaprime}
+\date{Working note, 3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Even if all coefficients are chosen after reading a block of $N$ digits, the
+shortest rational linear recurrence fitting it has order $(1/2+o(1))N$.
+This holds in every fixed integer base for every real algebraic irrational,
+uniformly over starting offsets $O(N)$. For prefixes of quadratic irrationals
+an elementary norm argument gives error $O(\sqrt{N\log(2N)})$.
+The main step turns a rectangular rank defect into an integer approximation
+while controlling factors that vanish at the base.
+\end{abstract}
+
+\section*{The statement}
+Fix $b\ge2$ integral and write $\{x\}=\sum_{j\ge1}a_j b^{-j}$ in base $b$.
+For $w_i=a_{s+i}$, $1\le i\le N$, let $L_s(N)$ be the least $0\le r\le N$
+for which some $c_0,\ldots,c_{r-1}\in\Q$ satisfy
+\[
+ w_{j+r}=\sum_{i=0}^{r-1}c_i w_{j+i}\qquad(1\le j\le N-r).
+\]
+There is no bound on the heights of the $c_i$. They may depend on the block.
+At order $r$ there are $r$ unknowns and $N-r$ equations. The following
+result justifies the resulting dimension heuristic for these specific data.
+
+\begin{theorem}
+For real algebraic irrational $x$, fixed $C>0$, and $0<\delta<1$, the matrix
+\[
+ H_s(u,v)=(a_{s+1+i+j})_{0\le i<u,\ 0\le j<v}
+\]
+has full row rank over $\Q$ for all sufficiently large $v$, all $0\le s\le Cv$
+and $1\le u\le(1-\delta)v$. Consequently
+$\max_{0\le s\le CN}|L_s(N)-N/2|=o(N)$.
+For a quadratic irrational, $L_0(N)=N/2+O_{x,b}(\sqrt{N\log(2N)})$.
+\end{theorem}
+
+The uniformity concerns offsets comparable to the word length. No assertion
+is made about arbitrary late occurrences of a fixed word.
+
+\section*{Proof}
+Suppose a nonzero left relation exists. Regard its coefficients as a
+polynomial of degree less than $u$. Multiplying by $1,X,\ldots,X^t$ for
+$0\le t<v$ gives $t+1$ independent relations for $H_s(R,S)$, where
+$R=u+t$ and $S=v-t$. Indeed the shorter column range accommodates every
+shift. Thus the new rank is at most $u-1$.
+
+Keep a basis of columns. Products of these columns with integer rows in
+$\{0,\ldots,B\}^R$ have at most $(2bRB)^{u-1}$ possible outputs.
+Take $B=\lfloor(2bR)^{(u-1)/(t+1)}\rfloor+1$. Then
+$(B+1)^R>(2bRB)^{u-1}$. Subtraction produces a nonzero integer relation
+$A$ of coefficient norm $\|A\|_1\le M=RB$.
+
+\medskip\noindent\textbf{Removing a vanishing factor.}
+Suppose $(b-1)M<b^S$. If $A=(X-b)D$, monic division gives integral $D$
+and $(b-1)\|D\|_1\le\|A\|_1$ by the reverse triangle inequality.
+Write $e_j=\sum_i D_i a_{s+1+i+j}$. The relation gives
+$e_{j+1}=be_j$ for $0\le j<S$. Since $|e_S|<b^S$, integrality gives
+$e_0=0$ and hence all these errors vanish. Division preserves the relation
+and even supplies one more column. Repeat until $A(b)\ne0$.
+Summing shifted expansions with the final coefficients cancels the first
+$S$ fractional places exactly. With $\|\cdot\|$ denoting distance to an integer,
+\[
+ 1\le |A(b)|\le Mb^{R-1},\qquad \|b^sA(b)x\|\le Mb^{-S}. \tag{1}
+\]
+
+\noindent\textbf{Using algebraicity.}
+For any $\eta>0$, Ridout's theorem gives
+$\|qx\|\gg_{x,b,\eta}q^{-1-\eta}\prod_{p\mid b}p^{v_p(q)}$
+for positive integers $q$. To see the reduction, divide the nearest numerator
+and $q$ by their gcd $g$. The smooth part of the reduced denominator falls
+by at most $g$, while the linear error is divided by $g$. Bounded reduced
+denominators are absorbed into the constant by irrationality.
+Taking $q=b^s|A(b)|$ in (1) gives
+\[
+ S\le R+\eta(s+R)+(2+\eta)\log_b M+O_{x,b,\eta}(1).
+\]
+But $t=\lfloor\delta v/4\rfloor$ gives $\log M=O_{b,\delta}(\log v)$,
+so the division condition holds for large $v$ and $S-R\ge\delta v/2$.
+Choosing $\eta$ sufficiently small in terms of $C,\delta$ gives a contradiction.
+
+For quadratic $x$ and $s=0$, the elementary bound $\|qx\|\gg_x q^{-1}$
+follows by evaluating the integral minimal polynomial at the nearest
+rational with denominator $q$. Now put $d=v-u>0$ and $t=\lfloor d/4\rfloor$.
+Then $\log M=O_b((v/d)\log(2v))$. If $d\ge C_1\sqrt{v\log(2v)}$
+with $C_1$ sufficiently large, the division condition holds and (1)
+contradicts $S-R\ge d/2$, since it would require $S-R\le2\log_b M+O_x(1)$.
+
+Finally, an order $r$ recurrence makes the rows of $H_s(r+1,N-r)$
+dependent. Conversely, full row rank of $H_s(N-r,r)$ lets us solve the
+recurrence equations with the observed successor digits as right side.
+Taking $r$ just below and above half by any fixed positive fraction
+(with the offset constant enlarged), or by a sufficiently large multiple of
+$\sqrt{N\log(2N)}$ in the quadratic prefix case, proves the claims.
+A shorter recurrence can always be padded to a larger order. \hfill$\square$
+
+\paragraph{Scope and checks.}
+Reading the binary digits of $\sqrt2$ as decimal digits preserves every
+matrix while avoiding 7. Thus the rank conclusion alone cannot force a
+specified decimal digit. The accompanying program \textnormal{digit\_hankel\_rank.py}
+checks the first 500 leading decimal determinants for $\sqrt2$ modulo a prime.
+The Lean file \textnormal{HankelCarry.lean} covers the factor-removal step in base ten.
+
+\paragraph{Context.}
+The arithmetic input is D.~Ridout, \href{https://doi.org/10.1112/S0025579300001339}{The
+$p$-adic generalization of the Thue--Siegel--Roth theorem}, Mathematika 5
+(1958), 40--48. For related work on Hankel determinants and rational
+approximation see \href{https://arxiv.org/abs/1503.02797}{Bugeaud, Han, Wen and Yao}.
+This AI-assisted working proof awaits independent review and priority checks.
+\end{document}
